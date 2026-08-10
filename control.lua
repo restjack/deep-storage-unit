@@ -118,6 +118,8 @@ function update_unit(unit_data, unit_number, force)
 		if unit_data.previous_inventory_count ~= inventory_count then
 			changed = true
 		end
+		-- floor: comfortable is stack_size * slots / 2 and can be fractional, and insert with a
+		-- fractional count is not meaningful for items (lifted from se-fox f177eac).
 		local to_add = math.floor(math.min(comfortable - inventory_count, unit_data.count))
 		if to_add ~= 0 then
 			local amount_added = entity.insert {name = item, count = to_add, quality = quality}
@@ -147,8 +149,10 @@ local combinator_shift_y = 1.75
 
 local function on_created(event)
 	local entity = event.entity
-	-- A ghost must never carry stored contents. Otherwise any ghost-mediated build can be satisfied with
-	-- the plain memory unit while the tags below still restore the contents, duplicating them.
+	-- A memory-unit ghost must never carry stored contents. Any ghost-mediated build (blueprint, undo,
+	-- super-force-build, bot or repair-turret construction) can be satisfied with the *plain* item while
+	-- the tags below still restore the contents, leaving the packed item in inventory. Wipe the tags at
+	-- ghost creation so the only path that restores contents is placing the packed item by hand.
 	if entity.name == "entity-ghost" and entity.ghost_name == "memory-unit" then
 		entity.tags = nil
 		return

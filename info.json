@@ -1,16 +1,17 @@
 {
-  "name": "deep-storage-unit",
-  "version": "1.6.8",
-  "title": "Memory Storage",
-  "author": "notnotmelon",
-  "homepage": "https://github.com/notnotmelon/deep-storage-unit",
-  "description": "An alternative to warehouses. The Memory Unit can store an infinite amount of a single item type. The more items you store, the more power it will require!",
+  "name": "deep-storage-unit-continued",
+  "version": "1.6.10",
+  "title": "Memory Storage (Continued)",
+  "author": "restjack",
+  "description": "An alternative to warehouses. The Memory Unit can store an infinite amount of a single item type. The more items you store, the more power it will require! Continuation fork of notnotmelon's Memory Storage: Factorio 2.1 support and bug fixes only, no new features and no balance changes. Retires if the original updates.",
   "factorio_version": "2.1",
   "dependencies": [
     "base >= 2.0.12",
     "(?) Krastorio2",
     "(?) PickerDollies",
     "! logistic-memory-units",
-    "! space-exploration"
+    "! space-exploration",
+    "! deep-storage-unit",
+    "! deep-storage-unit-se-fox"
   ]
 }

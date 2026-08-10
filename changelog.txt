@@ -1,4 +1,15 @@
 ---------------------------------------------------------------------------------------------------
+Version: 1.6.10
+Date: 2026-08-09
+  Bugfixes:
+    - Memory unit ghosts no longer carry stored contents, which could duplicate the entire contents of a unit on any ghost-mediated build (blueprint, undo, super-force-build, construction robots, repair turrets). Resolves https://github.com/notnotmelon/deep-storage-unit/issues/24 https://github.com/notnotmelon/deep-storage-unit/issues/26 https://github.com/notnotmelon/deep-storage-unit/issues/30
+    - Fixed the powersource and combinator being created on the neutral force when a memory unit is cloned and its hidden entities are already invalid.
+    - Mining or destroying a memory unit that is missing from storage.units no longer crashes the save.
+    - Fixed a fresh one-slot inventory being created and leaked on every GUI open.
+    - Guarded a divide-by-zero in the temperature combiner.
+  Changes:
+    - The refill amount is now floored.
+---------------------------------------------------------------------------------------------------
 Version: 1.6.8
 Date: 2024-12-25
   Bugfixes:
