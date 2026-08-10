@@ -150,6 +150,12 @@ local combinator_shift_y = 1.75
 
 local function on_created(event)
 	local entity = event.entity
+	-- A ghost must never carry stored contents. Otherwise any ghost-mediated build can be satisfied with
+	-- the plain memory unit while the tags below still restore the contents, duplicating them.
+	if entity.name == "entity-ghost" and entity.ghost_name == "memory-unit" then
+		entity.tags = nil
+		return
+	end
 	if entity.name ~= "memory-unit" then return end
 	local position = entity.position
 	local surface = entity.surface
