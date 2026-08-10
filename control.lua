@@ -1,4 +1,5 @@
 require "gui"
+local adopt_orphaned_units = require "adopt"
 
 local shared = require "shared"
 local update_rate = shared.update_rate
@@ -17,6 +18,7 @@ end
 
 script.on_init(setup)
 script.on_configuration_changed(function()
+	adopt_orphaned_units()
 	storage.items_with_metadata = nil
 	setup()
 
