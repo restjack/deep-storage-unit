@@ -231,7 +231,7 @@ script.on_event(defines.events.on_entity_cloned, function(event)
 		powersource = surface.create_entity {
 			name = "memory-unit-powersource",
 			position = position,
-			force = force
+			force = destination.force_index
 		}
 		powersource.destructible = false
 	end
@@ -242,7 +242,7 @@ script.on_event(defines.events.on_entity_cloned, function(event)
 		combinator = surface.create_entity {
 			name = "memory-unit-combinator",
 			position = {position.x + combinator_shift_x, position.y + combinator_shift_y},
-			force = force
+			force = destination.force_index
 		}
 		combinator.destructible = false
 		combinator.operable = false
