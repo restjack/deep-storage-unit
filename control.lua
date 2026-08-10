@@ -118,10 +118,7 @@ function update_unit(unit_data, unit_number, force)
 		if unit_data.previous_inventory_count ~= inventory_count then
 			changed = true
 		end
-		local to_add = comfortable - inventory_count
-		if unit_data.count < to_add then
-			to_add = unit_data.count
-		end
+		local to_add = math.floor(math.min(comfortable - inventory_count, unit_data.count))
 		if to_add ~= 0 then
 			local amount_added = entity.insert {name = item, count = to_add, quality = quality}
 			unit_data.count = unit_data.count - amount_added
