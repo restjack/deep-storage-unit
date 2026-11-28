@@ -1,6 +1,6 @@
 {
   "name": "deep-storage-unit-continued",
-  "version": "1.6.11",
+  "version": "1.6.12",
   "title": "Memory Storage (Continued)",
   "author": "restjack",
   "homepage": "https://github.com/restjack/deep-storage-unit/tree/continued",
@@ -11,7 +11,6 @@
     "(?) Krastorio2",
     "(?) PickerDollies",
     "! logistic-memory-units",
-    "! space-exploration",
     "! deep-storage-unit",
     "! deep-storage-unit-se-fox"
   ]

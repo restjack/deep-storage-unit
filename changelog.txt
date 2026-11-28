@@ -1,4 +1,9 @@
 ---------------------------------------------------------------------------------------------------
+Version: 1.6.12
+Date: 2026-11-27
+  Compatibility:
+    - Removed the incompatibility with Space Exploration, inherited unchanged from the original mod. Tested with Space Exploration 0.7.64 on Factorio 2.1.25: both load, and a unit placed on Nauvis stores and refills normally (150,000 items, correct circuit signal). Requested by WhiteDragonRU.
+---------------------------------------------------------------------------------------------------
 Version: 1.6.11
 Date: 2026-08-10
   Features:
